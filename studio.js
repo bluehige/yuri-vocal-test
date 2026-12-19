@@ -2,6 +2,8 @@
 (() => {
 const $ = id => document.getElementById(id);
 const {songs, tracks} = JSON.parse($('config').textContent);
+const voteEndpoint = 'https://yuri-vocal-results.grand-jay-6132.chatgpt.site/api/vote';
+const tokenKey = 'yuri-vocal-test.participant';
 const codes = ['A', 'C', 'E'];
 const names = ['원곡', '다온', '여울'];
 const aliases = ['', 'X', 'Y'];
@@ -356,11 +358,10 @@ function results() {
     $('votes').append(row);
   });
   $('tally').textContent = candidates.map(i => displayName(i) + ' ' + votes.filter(x => x === i).length + '곡').join('　·　');
-  $('expiry').textContent = blind ? '비교를 종료하거나 다시 섞으면 이 선택이 사라집니다.' :
-    '이 탭을 닫거나 새로고침하면 선택이 사라집니다.';
-  decision();
+  $('expiry').textContent = blind ? '비교 종료나 다시 섞기는 제출한 응답에 영향을 주지 않아요.' :
+    '탭을 닫거나 새로고침하면 입력 중인 내용은 사라집니다.';
   $('feedback').value=picks().note || '';
-  clearMessage();
+  decision();
   $('summary').showModal();
   $('summary').scrollTop=0;
 }
@@ -372,9 +373,82 @@ function decision() {
     press($('final' + i), final === i);
   }
   $('decision').textContent = final ? '최종 선택은 ' + displayName(final) + '입니다. 다시 누르면 취소됩니다.' :
-    '아직 고르지 않았습니다. 최종 보컬은 직접 선택하세요.';
+    '곡별 선택과 별개로 최종 보컬을 고를 수 있어요.';
+  updateSubmission();
 }
-// Results stay on this device unless the listener explicitly copies, shares or saves them.
+
+// Keep only an anonymous participant ID across visits. Drafts stay in this tab.
+let saving = false, saved = '', failed = '', problem = '';
+function participant() {
+  const id = localStorage.getItem(tokenKey);
+  if (id && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return id;
+  const fresh = crypto.randomUUID();
+  localStorage.setItem(tokenKey, fresh);
+  return fresh;
+}
+function ballot() {
+  // Slots 1 and 2 are shuffled in blind mode. Only send the revealed voice codes.
+  const code = i => i ? codes[order[i]] : null;
+  return {
+    mode: blind ? 'blind' : 'regular',
+    choices: picks().songs.map(code),
+    final: code(picks().final),
+    comment: $('feedback').value.trim()
+  };
+}
+function updateSubmission() {
+  const button = $('submitVote');
+  const current = JSON.stringify(ballot());
+  const empty = masked() || !(picks().final || picks().songs.some(Boolean));
+  const done = current === saved, retry = current === failed;
+  let returning = false;
+  try { returning = !!localStorage.getItem(tokenKey); } catch { /* Explain on submit. */ }
+  $('feedback').readOnly = saving;
+  for (const i of candidates) $('final' + i).disabled = saving;
+  button.disabled = saving || empty || done;
+  button.classList.toggle('saved', done);
+  button.setAttribute('aria-busy', String(saving));
+  button.textContent = saving ? '제출 중…' : done ? '제출 완료' : retry ? '다시 제출' :
+    returning ? '수정 제출' : '결과 제출';
+  $('submitNote').classList.toggle('error', retry && !saving);
+  $('submitNote').textContent = saving ? '접수를 확인하고 있어요.' :
+    empty ? '한 곡 이상 또는 최종 보컬을 선택해 주세요.' :
+    done ? '결과를 집계에 반영했어요. 참여해 주셔서 감사합니다.' :
+    retry ? problem : returning && !saved ? '이 브라우저에서 이전에 입력한 내용은 불러오지 않아요.' : '';
+}
+async function submitVote() {
+  if (saving || masked() || !($('summary').open && (picks().final || picks().songs.some(Boolean)))) return;
+  const vote = ballot(), current = JSON.stringify(vote);
+  if (current === saved) return;
+  saving = true;
+  updateSubmission();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let token;
+  try {
+    // Serialize first-time ID creation when two tabs submit together.
+    token = navigator.locks ? await navigator.locks.request(tokenKey, participant) : participant();
+    const response = await fetch(voteEndpoint, {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+      body: JSON.stringify({token, ...vote}), signal: controller.signal
+    });
+    if (response.status !== 200 || (await response.json()).ok !== true) throw new Error('Unconfirmed');
+    saved = current;
+    failed = '';
+  } catch {
+    saved = '';
+    failed = current;
+    problem = token ? '접수를 확인하지 못했어요. 다시 제출하거나 결과를 파일로 보관해 주세요.' :
+      '익명 번호를 저장할 수 없어요. 브라우저에서 사이트 데이터 저장을 허용한 뒤 다시 제출해 주세요.';
+  } finally {
+    clearTimeout(timeout);
+    saving = false;
+    if ($('summary').open) updateSubmission();
+  }
+}
+$('submitVote').onclick = submitVote;
+
 function clearMessage() {
   $('resultNote').textContent='';
   $('manualCopy').hidden=true;
@@ -395,13 +469,13 @@ async function copyResult() {
   clearMessage();
   try {
     await navigator.clipboard.writeText(result);
-    $('resultNote').textContent='결과를 복사했어요. 링크를 보내 준 분에게 붙여 넣어 주세요.';
+    $('resultNote').textContent='결과를 복사했어요.';
   } catch {
     const field=$('manualCopy');
     field.hidden=false;
     field.value=result;
     field.focus(); field.select();
-    $('resultNote').textContent='아래 내용을 복사해 보내 주세요.';
+    $('resultNote').textContent='아래 내용을 직접 복사해 주세요.';
   }
 }
 async function shareResult() {
@@ -420,7 +494,11 @@ function download() {
 $('copy').onclick=copyResult;
 $('share').hidden=typeof navigator.share!=='function';
 $('share').onclick=shareResult;
-$('feedback').addEventListener('input',()=>{picks().note=$('feedback').value;clearMessage()});
+$('feedback').addEventListener('input',()=>{
+  picks().note=$('feedback').value;
+  clearMessage();
+  updateSubmission();
+});
 function recommend(i=0) {
   if (mark) return;
   range = song().recommendations[i].slice(0, 2);

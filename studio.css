@@ -106,9 +106,9 @@ input[type=range]{appearance:none;display:block;cursor:pointer;border:0;outline-
 #results{color:var(--gold);border-color:#8e795e}
 .cut .artist{font-size:14px;color:var(--dim);font-weight:500}
 #summary #answer{color:var(--gold);font-size:16px}
-#votes>div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule)}
+#votes>div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule)}
 #votes strong{font-weight:600}
-#tally{color:var(--gold);margin:14px 0 23px;font-weight:600}
+#tally{color:var(--gold);margin:10px 0 14px;font-weight:600}
 #finalTitle{margin:0 0 10px;font-size:17px}
 #final button{flex:1}
 #summary #decision{margin:9px 0 20px}
@@ -282,10 +282,15 @@ header .brand{gap:10px}
 #summary textarea::placeholder{color:#95aeba}
 #summary label{margin:10px 0 6px;color:var(--ink);cursor:default}
 #summary #decision{margin-bottom:8px}
-#summary .returnText{line-height:1.45;font-size:14px;margin:8px 0 10px;color:var(--dim)}
+#privacy,#replaceNote,#submitNote{line-height:1.5;margin:2px 0 6px;font-size:13px}
+#submitNote:not(:empty){font-size:14px;color:var(--gold);margin-top:9px}
+#submitNote.error{color:#ffb4a1}
+#submitVote{width:100%;background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700;min-height:44px;margin:10px 0}
+#submitVote:hover:not(:disabled){background:#ffe0b9}
+#submitVote[aria-busy=true]{cursor:progress}
+#submitVote.saved{background:var(--active);color:var(--gold);opacity:1;border-color:var(--rule)}
 .send{display:flex;align-items:center;gap:8px}
 .send button{flex:1}
-#copy{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
 #download{width:100%;color:var(--dim);font-size:14px;border-color:var(--rule);margin:9px 0}
 #resultNote:not(:empty){margin:7px 0 0;font-size:14px;color:var(--gold)}
 #summary #manualCopy{font-size:14px}
