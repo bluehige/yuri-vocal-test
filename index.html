@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b141b">
+<meta name="description" content="오늘부터 프로듀서의 주인공 유리에게 어울리는 목소리를 골라주세요. 네 곡을 듣고 두 보컬을 같은 구간에서 비교해 보세요.">
+<meta property="og:title" content="유리의 보컬을 골라주세요 · 오늘부터 프로듀서">
+<meta property="og:description" content="네 곡, 두 목소리. 이름을 가리고 먼저 들을 수도 있어요.">
+<meta property="og:type" content="website">
+<title>유리 보컬 테스트 · 오늘부터 프로듀서</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2313222d'/%3E%3Ccircle cx='20' cy='20' r='13' stroke='%237894a4' stroke-width='1' fill='none'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%23ffd198'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%230b141b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand row">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 10v6m5-11v16m6-19v22m6-17v12m5-8v4"/></svg>
+    <h1>보컬 테스트</h1><span>오늘부터 프로듀서</span>
+  </div>
+  <div class="row">
+    <button id="blind" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg><span>블라인드 비교</span></button>
+    <button id="help" aria-label="단축키 및 사용법" title="단축키 및 사용법">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M8.5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></svg>
+      <span>단축키</span>
+    </button>
+  </div>
+</header>
+<div class="intro">
+  <div>
+    <strong>유리의 노래를 부를 목소리를 골라주세요.</strong>
+    <p id="how">같은 구간에서 두 보컬을 바꿔 듣고, 곡마다 마음에 드는 쪽을 선택하세요.</p>
+  </div>
+</div>
+<noscript>음악 재생과 비교를 위해 JavaScript를 켜 주세요.</noscript>
+
+<section class="deck" aria-label="음악 재생">
+    <figure class="record" aria-hidden="true">
+      <div class="vinyl">
+        <div class="label">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="43" stroke-width=".45"/>
+            <path d="M15 50H37M63 50H85M27 69h46"/>
+            <text class="number" x="50" y="36" text-anchor="middle" id="disc">01</text>
+            <text x="50" y="65" text-anchor="middle">STEREO</text>
+            <text x="50" y="80" text-anchor="middle">YURI</text>
+          </svg>
+        </div>
+      </div>
+      <svg class="arm" viewBox="0 0 150 230">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="1" y2=".3">
+            <stop stop-color="#476075"/><stop offset=".3" stop-color="#d1dcdf"/><stop offset=".65" stop-color="#889baa"/><stop offset="1" stop-color="#374754"/>
+          </linearGradient>
+        </defs>
+        <circle cx="126" cy="25" r="21" fill="#10171c" stroke="#020608" stroke-width="4"/>
+        <circle cx="126" cy="25" r="16" fill="url(#steel)" stroke="none"/>
+        <path d="M126 25l-18 126-61 45" stroke="#020811" stroke-width="10"/>
+        <path d="M126 25l-18 126-61 45" stroke="url(#steel)" stroke-width="7"/>
+        <path d="M125 27l-18 123-59 44" stroke="#fbf7eb" stroke-width="1.4"/>
+        <g transform="rotate(9 126 25)">
+          <rect x="116" y="6" width="20" height="28" rx="3" fill="#273744" stroke="#111b20"/>
+          <path d="M118 9h15m-15 4h15m-15 4h15m-15 4h15" stroke="#576773"/>
+          <rect x="119" y="31" width="14" height="19" rx="3" fill="#131e27" stroke="#111b20"/>
+        </g>
+        <g transform="rotate(-36 41 200)">
+          <rect x="19" y="190" width="41" height="20" rx="3" fill="#141d25" stroke="#060a0e"/>
+          <path d="M24 194h27" stroke="#445969"/>
+          <rect x="19" y="199" width="15" height="10" rx="1.5" fill="#ffd198" stroke="none"/>
+        </g>
+      </svg>
+    </figure>
+  <div class="heading row">
+    <div>
+      <div class="source row"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="version" aria-live="polite"></span></div>
+      <h2 id="title"></h2>
+    </div>
+    <div class="row">
+      <div class="row references" role="group" aria-label="대사 원음 듣기">
+        <button id="ref1" aria-pressed="false"></button>
+        <button id="ref2" aria-pressed="false"></button>
+      </div>
+      <button id="lyricsOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg>가사</button>
+    </div>
+  </div>
+  <div class="track">
+    <div class="wave">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <p id="notice" role="status" hidden></p>
+      <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="재생 위치">
+    </div>
+    <div class="timeline row">
+      <span id="elapsed" class="time">0:00</span>
+      <div id="jumps" role="group" aria-label="구간으로 이동"></div>
+      <span id="returnNote" hidden></span>
+      <span id="total" class="time"></span>
+    </div>
+    <div class="transport row">
+        <div class="volume">
+          <button id="mute" aria-label="음소거">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <path id="sound" d="M16 9a4.4 4.4 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/>
+              <path id="silent" d="M16 9l6 6m0-6-6 6"/>
+            </svg>
+          </button>
+          <input type="range" id="volume" aria-label="음량" min="0" max="100" value="75">
+        </div>
+        <div class="controls row">
+          <button id="back" aria-label="5초 뒤로" title="5초 뒤로 (←)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 1.7 6.7 4.6l3.6 2.1M7 4.6a9 9 0 1 1-3.8 5.9"/><text x="12.3" y="16.7" text-anchor="middle">5</text></svg>
+          </button>
+          <button id="play" aria-label="재생" title="재생 (Space)">
+            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8Z"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h3.5v14H6zM14.5 5H18v14h-3.5z"/></svg>
+          </button>
+          <button id="ahead" aria-label="5초 앞으로" title="5초 앞으로 (→)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 1.7 2.8 2.9-3.6 2.1m-.3-2.1a9 9 0 1 0 3.8 5.9"/><text x="11.7" y="16.7" text-anchor="middle">5</text></svg>
+          </button>
+        </div>
+      <label class="toggle"><input type="checkbox" id="match" checked>음량 일치</label>
+    </div>
+  </div>
+</section>
+
+<section class="mix" aria-label="같은 위치에서 음색 바꾸기">
+  <div id="editions" role="group" aria-label="버전 선택"></div>
+  <div class="shortcuts row" role="group" aria-label="같은 위치에서 두 버전 전환">
+    <button id="swapEdits" aria-keyshortcuts="Z"><span></span><kbd>Z</kbd></button>
+    <button id="swap" aria-keyshortcuts="O"><span></span><kbd>O</kbd></button>
+  </div>
+</section>
+<section class="range row" aria-label="구간 반복">
+  <div class="suggestions" role="group" aria-label="점검 구간 반복 듣기"></div>
+  <div class="points row" role="group" aria-label="직접 구간 설정">
+    <button id="loopStart" title="현재 위치로 시작점 설정 ([)">시작 <span></span></button>
+    <button id="loopEnd" title="현재 위치로 끝점 설정 (])">끝 <span></span></button>
+    <button id="loop" aria-pressed="false" title="표시된 구간 반복 (R)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h12m-10 8-4 4 4 4m12-9v1a4 4 0 0 1-4 4H5"/></svg><span>구간 반복</span>
+    </button>
+  </div>
+</section>
+<section class="trial row" aria-label="내 선택">
+  <div class="row vote">
+    <span id="prompt">이 곡의 선호 보컬</span>
+    <div class="row" role="group" aria-labelledby="prompt">
+      <button id="pick1" aria-pressed="false"></button>
+      <button id="pick2" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="row">
+    <span id="count" aria-live="polite"></span>
+    <button id="again" title="선택을 지우고 새 순서로 비교" hidden>다시 섞기</button>
+    <button id="results" aria-haspopup="dialog">선택 결과</button>
+  </div>
+</section>
+<section aria-label="수록곡">
+  <div class="line row">
+    <h2>수록곡 <span id="sum"></span></h2>
+    <div class="row">
+      <label><input type="checkbox" id="next" checked>자동으로 다음 곡</label>
+      <button id="hooks" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h17M3 10h12M3 15h7M14 13l7 4-7 4Z"/></svg><span>후렴 이어 듣기</span></button>
+    </div>
+  </div>
+  <div id="playlist"></div>
+</section>
+<footer>
+  <p id="hint"></p>
+  <button id="invite">블라인드 링크 복사</button>
+  <p class="private">AI로 만든 곡과 합성 대사입니다. 선택은 자동 전송되지 않아요. 결과를 복사해 링크를 보내 준 분에게 전달해 주세요.</p>
+  <input id="linkFallback" aria-label="블라인드 테스트 주소" readonly hidden>
+  <p id="linkMessage" role="status"></p>
+</footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row titlebar"><h2 id="guideTitle">단축키 및 사용법</h2><button aria-label="닫기">×</button></div>
+  <p>두 보컬을 같은 위치에서 바꾸며 들어 보세요. 시간 버튼을 누르면 그 구간을 반복합니다. ‘처음부터’를 누르면 곡 전체를 듣습니다.</p>
+  <p>대사를 끝까지 듣거나 같은 대사 버튼을 다시 누르면 듣던 위치와 재생 상태로 돌아옵니다.</p>
+  <p>‘이 곡의 선호 보컬’에서 마음에 든 쪽을 누르세요. 다시 누르면 취소됩니다. 블라인드 비교 중에는 네 곡과 대사의 X·Y 순서가 같습니다. 한 곡만 골라도 이름을 볼 수 있습니다.</p>
+  <p>음량 일치를 켜면 곡과 대사의 측정 음량을 맞춥니다. 끄면 각 파일에 담긴 음량으로 들립니다.</p>
+  <div class="keys">
+    <div>재생 · 일시정지 <kbd>Space</kbd></div>
+    <div>5초 이동 <kbd>← →</kbd></div>
+    <div>수록곡 선택 <kbd>1 – 4</kbd></div>
+    <div>버전 선택 <kbd id="keyVersions"></kbd></div>
+    <div>두 후보 전환 <kbd>Z</kbd></div>
+    <div id="keyOriginal">원곡과 가창 전환 <kbd>O</kbd></div>
+    <div>직전 버전과 전환 <kbd>Shift + O</kbd></div>
+    <div>대사 듣기 · 복귀 <kbd>D</kbd></div>
+    <div>첫 점검 구간 반복 <kbd>P</kbd></div>
+    <div>반복 시작 · 끝 지정 <kbd>[ ]</kbd></div>
+    <div>구간 반복 켜기 · 끄기 <kbd>R</kbd></div>
+    <div>네 곡 첫 후렴 이어 듣기 <kbd>H</kbd></div>
+    <div>음량 일치 켜기 · 끄기 <kbd>L</kbd></div>
+    <div>음소거 <kbd>M</kbd></div>
+    <div>정지 · 처음으로 <kbd>Esc</kbd></div>
+  </div>
+  <p>선택은 이 탭에만 남습니다. 창을 닫기 전에 결과 창에서 텍스트 파일로 내려받을 수 있습니다. 일반 비교와 블라인드 비교의 선택은 서로 독립적입니다.</p>
+</dialog>
+<dialog id="summary" aria-labelledby="summaryTitle">
+  <div class="row titlebar"><h2 id="summaryTitle">내 선택</h2><button aria-label="닫기">×</button></div>
+  <p id="answer"></p>
+  <div id="votes"></div>
+  <div id="tally"></div>
+  <h3 id="finalTitle">최종 보컬</h3>
+  <div class="row" id="final" role="group" aria-labelledby="finalTitle">
+    <button id="final1" aria-pressed="false"></button>
+    <button id="final2" aria-pressed="false"></button>
+  </div>
+  <p id="decision" aria-live="polite"></p>
+  <label for="feedback">한 줄 의견 (선택)</label>
+  <textarea id="feedback" rows="2" maxlength="300" autocomplete="off" placeholder="선택한 이유나 어색했던 곡과 시간을 적어 주세요."></textarea>
+  <p class="returnText">자동 제출되지 않아요. 결과를 링크를 보내 준 분에게 전달해 주세요.</p>
+  <div class="send">
+    <button id="copy">결과 복사</button>
+    <button id="share" hidden>결과 공유</button>
+  </div>
+  <p id="resultNote" role="status"></p>
+  <textarea id="manualCopy" aria-label="복사용 결과" readonly rows="5" hidden></textarea>
+  <button id="download">선택 결과 내려받기 (.txt)</button>
+  <small id="expiry"></small>
+</dialog>
+<dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
+  <div class="row titlebar"><h2 id="lyricsTitle"></h2><button aria-label="닫기">×</button></div>
+  <div id="lyrics"></div>
+</dialog>
+
+<script id="config" type="application/json">{"songs":[{"id":"acoustic","title":"왼쪽은 네 거야","genre":"어쿠스틱 팝","color":"#ffc083","cues":[0,16.5,34.75,71,87.4],"hookEnd":34.76,"lyrics":"[Intro]\n\n[Verse 1]\n주머니에서 꺼낸 이어폰\n아까도 풀었는데 또 엉켰어\n한쪽을 잡아 달란 말에 넌\n내 손부터 덥석 잡았어\n\n[Chorus]\n왼쪽은 네 거야 오른쪽은 내 거\n두 뼘도 안 되는 우리 사이\n어깨가 닿아도 모른 척해 줘\n이 노래 끝나면 한 번만 더\n\n[Verse 2]\n자전거 한 대가 지나가고\n좁은 골목은 벌써 끝났는데\n넓어진 길 한가운데서 우린\n아까보다 더 붙어 걸어\n\n[Chorus]\n왼쪽은 네 거야 오른쪽은 내 거\n두 뼘도 안 되는 우리 사이\n어깨가 닿아도 모른 척해 줘\n이 노래 끝나면 한 번만 더\n\n[Bridge]\n듣고 싶은 노래를 묻는 네게\n아무거나 좋다고 말했어\n사실은 재생 목록 맨 위에\n제일 긴 노랠 담아 뒀어\n\n[Chorus]\n왼쪽은 네 거야 오른쪽은 내 거\n두 뼘도 안 되는 우리 사이\n어깨가 닿아도 모른 척해 줘\n이 노래 끝나면 한 번만 더\n\n[Outro]\n","recommendations":[[19.25,23.85,"20~23초"],[15.9,19.7,"첫 후렴"],[74.9,79.6,"브리지"]]},{"id":"jazz","title":"커피는 핑계야","genre":"재즈","color":"#94d9c9","cues":[0,24.65,44.25,79.8,98.8],"hookEnd":44.4,"lyrics":"[Intro]\n\n[Verse 1]\n여덟 시에 커피를 마시면\n새벽 세 시까지 못 자는데\n골목 끝에 네 가게 불이 켜져\n어느새 문을 열고 있네\n\n[Chorus]\n커피는 핑계야\n네가 보고 싶어서\n잠 못 드는 건 어차피\n네 생각 때문이야\n\n[Verse 2]\n단골한테만 알려 준다며\n하얀 거품 위에 그린 고양이\n수염 하나 덜 그렸다며 넌\n내 옆자리에 앉아 버렸네\n\n[Chorus]\n커피는 핑계야\n네가 보고 싶어서\n잠 못 드는 건 어차피\n네 생각 때문이야\n\n[Bridge]\n문 닫을 시간이 다 됐는데\n내 잔은 아직도 가득해\n넌 앞치마를 벗고 웃으며\n나도 한 잔 할까 하네\n\n[Chorus]\n커피는 핑계야\n네가 보고 싶어서\n잠 못 드는 건 어차피\n네 생각 때문이야\n\n[Outro]\n","recommendations":[[17.3,20.45,"18초"],[25.2,29.2,"첫 후렴"],[82.5,85.8,"긴 모음"]]},{"id":"ballad","title":"그냥 전화했어","genre":"발라드","color":"#cdb5f9","cues":[0,34.2,52,91.5,113.6],"hookEnd":50.1,"lyrics":"[Intro]\n\n[Verse 1]\n오늘도 집 앞에 다 와서\n꺼진 창을 한참 올려다봤어\n괜히 신발 끈을 고쳐 매고\n익숙한 번호를 눌렀어\n\n[Chorus]\n그냥 전화했어\n별일 없어 정말이야\n한 번만 더 내 이름을 불러 줘\n오늘은 그게 듣고 싶어\n\n[Verse 2]\n밥은 잘 챙겨 먹고 있냐고\n아침저녁으론 꽤 쌀쌀하다고\n가방 속에 식은 빵 하나를\n꼭 쥐고 잘 먹었다고 했어\n\n[Chorus]\n그냥 전화했어\n별일 없어 정말이야\n한 번만 더 내 이름을 불러 줘\n오늘은 그게 듣고 싶어\n\n[Bridge]\n엄마 사실 오늘 나\n조금은 울고 싶었어\n그 말 한마디 꺼내기도 전에\n많이 힘들었지 그러네\n\n[Chorus]\n그냥 전화했어\n별일 없어 정말이야\n한 번만 더 내 이름을 불러 줘\n오늘은 그게 듣고 싶어\n\n[Outro]\n","recommendations":[[12.35,15.7,"13초"],[17.55,20.3,"18~19초"],[34.1,39.6,"첫 후렴"]]},{"id":"dance","title":"흔들려도 좋아","genre":"댄스 팝","color":"#f8a591","cues":[0,41.1,59.15,98.8,115.35],"hookEnd":56.15,"lyrics":"[Intro]\n\n[Verse 1]\n다 같이 하나 둘 셋 하는데\n너만 자꾸 눈을 감잖아\n아홉 번째 같은 포즈에\n결국 내가 먼저 터졌어\n\n[Pre-Chorus]\n가만있긴 아까운 밤\n손에 든 건 잠깐 내려놔\n\n[Chorus]\n흔들려도 좋아\n초점이 다 나가도 좋아\n불빛이 길게 번지는 순간\n우리 둘이 제일 빛나\n\n[Verse 2]\n뻔한 표정은 이제 지겨워\n머리부터 발끝까지 맘대로\n장난처럼 내민 네 손에\n맞춰 골목을 돌고 돌아\n\n[Pre-Chorus]\n가만있긴 아까운 밤\n손에 든 건 잠깐 내려놔\n\n[Chorus]\n흔들려도 좋아\n초점이 다 나가도 좋아\n불빛이 길게 번지는 순간\n우리 둘이 제일 빛나\n\n[Bridge]\n한 장만 남은 필름에\n무얼 담을까 고민하다\n웃는 너를 보다가 그만\n마지막 한 장도 놓쳤어\n\n[Chorus]\n흔들려도 좋아\n초점이 다 나가도 좋아\n불빛이 길게 번지는 순간\n우리 둘이 제일 빛나\n\n[Outro]\n","recommendations":[[26.9,29.4,"28초"],[84.9,89.1,"1:26"],[105.4,109.3,"1:46"]]}],"tracks":{"01A":{"file":"audio/01A.opus","duration":127.0,"gain":0.7498942093324559,"bytes":3220923,"wave":[13,50,69,71,62,51,57,75,65,57,67,42,32,45,49,61,65,64,62,64,67,36,59,45,40,45,59,60,61,63,55,59,73,62,67,71,39,58,63,71,62,80,70,36,79,79,62,76,56,80,72,80,56,69,84,78,76,94,82,74,85,81,71,89,85,82,79,84,79,82,76,81,79,77,81,80,80,89,74,82,78,73,92,88,66,88,76,76,93,91,80,83,86,71,85,84,88,81,76,89,83,82,88,76,69,77,64,78,81,68,76,80,73,80,83,66,71,70,69,79,78,80,79,68,75,80,78,81,80,60,79,71,76,77,68,88,85,72,88,77,66,85,76,46,84,73,71,76,46,84,75,67,53,73,73,77,79,80,86,62,75,80,65,86,79,74,78,83,65,89,83,73,87,85,83,83,75,93,76,80,81,84,81,87,70,82,80,77,96,95,74,87,87,66,84,91,83,83,80,87,90,81,84,78,77,46,78,65,56,100,75,79,82,51,54,80,76,70,70,77,63,74,82,73,72,25,25,61,89,84,79,83,79,81,78,82,94,89,85,95,80,85,71,52,84,80,64,87,66,76,81,63,59,84,79,78,84,83,92,82,80,90,67,88,87,76,82,81,67,91,84,77,94,88,75,92,80,94,83,83,82,88,83,92,81,80,87,82,91,90,72,91,78,69,90,91,80,90,91,71,91,83,78,69,60,76,77,68,81,80,67,74,75,60,70,60,73,73,63,80,82,67,75,80,61,77,74,70,70,61,76,75,68,84,78,68,75,79,55,70,66,74,71,65,74,72,63,74,76,63,72,76,67,47,32,15,5,2,1,1]},"01C":{"file":"audio/01C.opus","duration":127.0,"gain":0.881048873008014,"bytes":3274603},"01E":{"file":"audio/01E.opus","duration":127.0,"gain":0.8912509381337456,"bytes":3277429},"02A":{"file":"audio/02A.opus","duration":144.32,"gain":0.7498942093324559,"bytes":3514332,"wave":[3,36,32,34,54,49,43,48,41,52,36,65,48,32,39,55,49,47,66,58,54,32,59,67,59,51,51,36,60,53,55,54,57,47,74,61,45,34,37,55,46,63,47,71,58,70,64,49,53,52,45,52,43,24,63,58,64,41,68,64,58,41,49,57,65,69,67,81,57,61,77,60,62,59,67,70,66,55,79,48,54,70,56,54,61,45,85,66,80,88,75,57,69,63,68,74,48,43,57,55,31,31,38,42,30,36,46,66,38,29,21,66,78,73,84,77,70,85,68,71,62,80,84,67,66,69,48,68,79,63,84,64,75,69,76,73,92,73,85,78,69,74,85,77,93,66,58,73,65,44,78,46,90,80,63,84,65,73,70,36,72,51,76,87,65,65,81,51,59,77,48,68,71,50,100,71,91,87,65,60,75,71,75,58,47,41,47,50,24,40,35,46,29,30,45,71,32,23,18,73,74,49,52,56,80,62,56,86,52,53,82,59,66,67,74,75,64,46,70,58,77,88,66,73,72,68,78,66,49,65,64,90,85,55,78,64,41,64,46,77,36,23,22,25,21,19,54,20,80,66,58,83,50,76,81,47,63,52,72,83,69,72,82,47,63,74,66,68,66,45,97,64,81,91,76,55,71,76,72,75,52,45,58,68,71,47,61,75,46,61,61,35,74,53,40,81,57,66,91,75,79,77,54,80,58,75,78,55,62,91,73,77,74,55,75,58,35,81,59,64,91,75,81,79,53,82,58,74,80,56,61,88,70,78,74,56,75,51,26,60,19,4,16,33,49,49,38,33,20,22,24,11,5,5,4,1,0,0,0,0]},"02C":{"file":"audio/02C.opus","duration":144.32,"gain":1.035142166679344,"bytes":3609685},"02E":{"file":"audio/02E.opus","duration":144.32,"gain":1.035142166679344,"bytes":3609148},"03A":{"file":"audio/03A.opus","duration":153.0,"gain":0.7498942093324559,"bytes":3864921,"wave":[18,17,24,14,24,15,17,27,37,31,36,30,54,50,45,52,52,58,53,49,52,64,60,49,44,34,36,26,25,34,71,66,59,44,37,47,34,51,38,30,30,24,44,58,73,69,54,46,61,49,42,50,45,36,40,55,44,44,49,62,64,67,53,57,36,64,61,43,26,24,22,32,39,55,49,47,59,47,49,35,46,39,28,53,65,64,49,67,72,62,57,75,66,70,67,83,88,89,79,75,81,78,70,53,76,66,67,59,61,68,64,75,63,65,56,48,48,25,18,22,20,22,24,72,77,82,75,71,74,72,56,85,69,77,65,76,69,73,86,81,74,70,58,83,49,65,58,62,73,59,62,54,58,76,73,78,68,71,68,66,87,75,77,66,70,65,65,80,76,70,75,80,76,52,71,60,53,64,67,69,60,71,77,73,76,71,72,73,80,89,92,82,79,77,84,83,85,69,80,83,79,81,67,84,61,82,83,76,61,24,66,65,71,74,65,78,81,90,87,78,75,74,77,81,83,81,66,63,83,82,73,68,83,83,81,85,81,80,72,74,72,76,80,68,78,83,74,84,82,82,85,83,78,68,87,81,85,90,84,73,66,87,67,41,42,42,32,56,46,37,30,57,66,70,63,62,80,78,81,75,85,79,85,95,92,91,91,85,83,78,87,71,82,86,81,86,78,91,81,90,95,79,58,37,49,90,89,96,92,92,84,90,100,94,99,90,93,86,70,86,79,85,84,75,85,75,80,73,81,82,67,75,73,51,53,48,49,53,54,55,42,50,36,38,31,33,49,37,45,41,43,40,42,36,36,34,31,22,18,5]},"03C":{"file":"audio/03C.opus","duration":153.0,"gain":0.8912509381337456,"bytes":3890553},"03E":{"file":"audio/03E.opus","duration":153.0,"gain":0.8912509381337456,"bytes":3883206},"04A":{"file":"audio/04A.opus","duration":149.64,"gain":0.7498942093324559,"bytes":3778299,"wave":[5,52,48,64,75,53,69,53,36,67,52,68,65,60,72,53,72,56,47,75,59,74,58,23,72,51,72,63,53,73,51,71,60,54,70,51,71,49,28,87,68,67,58,35,75,56,66,62,65,72,51,71,59,57,74,58,71,57,62,65,53,75,58,60,66,50,74,54,66,63,49,71,60,66,67,65,72,57,71,46,53,68,48,71,74,61,63,71,64,50,47,50,49,78,75,63,61,69,62,44,46,61,75,66,81,59,80,73,76,66,82,83,68,84,66,60,78,68,73,67,72,82,62,85,75,54,85,63,87,77,70,82,74,85,60,52,77,43,74,55,58,83,57,71,67,64,55,57,81,62,56,45,64,85,70,67,83,45,76,59,63,77,50,75,67,80,81,66,77,66,81,75,60,81,74,80,62,47,73,53,69,50,59,84,72,69,70,68,63,51,45,46,56,84,66,56,54,64,59,11,49,57,72,86,74,76,64,62,84,68,87,69,80,80,48,78,56,62,81,60,85,65,71,92,62,82,75,64,86,61,91,70,76,79,47,80,55,28,79,59,89,83,72,85,85,88,79,73,84,63,97,76,77,77,73,93,75,67,90,74,94,79,69,87,76,88,79,78,89,53,83,55,66,81,62,90,64,62,72,65,94,80,62,100,57,31,65,63,69,70,66,58,87,59,39,34,64,63,72,56,67,55,86,81,60,83,73,82,78,67,87,72,84,57,58,81,46,65,65,64,81,61,74,57,67,80,52,68,54,64,79,52,68,59,63,79,51,69,58,55,78,54,69,58,62,78,51,69,58,60,76,53,71,60,56,74,49,64,6,0]},"04C":{"file":"audio/04C.opus","duration":149.64,"gain":0.8912509381337456,"bytes":3858020},"04E":{"file":"audio/04E.opus","duration":149.64,"gain":0.8912509381337456,"bytes":3834103},"daon":{"file":"audio/daon.opus","duration":8.4,"gain":0.9015711376059569,"bytes":147245,"wave":[0,1,3,7,77,69,54,44,16,32,79,63,46,55,57,58,60,63,64,64,55,63,69,65,49,36,26,16,9,4,2,1,1,3,8,15,26,88,44,51,44,20,100,77,70,52,42,41,18,72,74,74,70,39,10,2,12,12,73,78,78,78,80,75,58,23,27,67,62,56,41,11,2,9,50,56,63,71,63,69,61,54,43,30,21,11,4,1,0,0,0,0,0,0,1,1,2,2,2,3,2,3,3,3,2,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0,4,6,11,60,76,72,49,60,68,69,72,70,68,70,61,54,61,59,59,57,60,64,64,66,66,66,67,69,50,28,15,7,4,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,21,14,19,31,60,67,71,69,65,50,54,74,68,66,64,57,53,61,57,34,19,13,34,65,66,64,70,69,65,65,64,62,40,9,2,1,0,0,32,71,71,43,8,2,1,0,0,0,16,74,86,72,72,66,34,13,3,2,2,9,50,76,72,62,59,60,60,62,63,56,32,12,9,3,1,2,3,3,3,4,4,4,3,4,3,3,3,3,2,2,2,1,1,1,0,0,0,0,0,0,2,10,5,7,43,37,8,12,50,63,61,60,60,63,62,64,63,44,6,3,3,3,5,5,5,8,66,80,80,82,76,35,3,2,3,4,53,90,73,61,66,71,76,75,52,22,12,4,2,2,2,3,63,70,69,63,23,52,63,61,21,5,39,47,40,29,21,18,16,8,6,3,1,1,0,0,0,0,0,0,0,0,0,0,0]},"yeoul":{"file":"audio/yeoul.opus","duration":8.64,"gain":0.8912509381337456,"bytes":149854,"wave":[0,1,1,4,33,66,69,45,23,4,40,67,57,43,45,48,48,47,43,43,45,46,47,47,49,52,50,49,48,44,32,13,3,1,1,0,0,0,0,0,0,0,0,0,0,0,10,10,11,12,40,56,41,44,45,57,100,96,72,51,50,33,64,100,76,15,5,4,10,43,55,57,58,60,76,71,39,18,33,56,59,52,35,10,3,6,31,44,45,48,51,52,52,54,54,56,55,54,53,51,41,29,10,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,6,11,24,37,38,36,39,40,38,45,44,48,44,40,35,38,37,39,38,37,49,53,55,51,42,36,30,24,16,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,14,13,10,50,79,92,94,92,73,67,85,84,84,80,53,36,48,62,60,60,61,60,42,44,59,66,69,71,69,61,50,29,3,1,1,10,55,67,58,7,4,2,1,1,61,93,87,86,88,85,24,4,2,2,11,49,54,54,54,52,51,51,47,44,38,31,18,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,11,6,5,14,14,1,3,12,25,26,28,31,32,33,35,35,33,30,15,2,1,1,1,2,2,2,2,17,43,44,45,46,46,32,5,2,1,1,3,49,59,62,65,68,77,79,73,66,32,7,8,3,1,1,1,2,35,42,40,22,13,38,35,31,17,5,26,28,27,25,24,24,23,21,13,6,4,2,0,0]}}}</script>
+<script src="studio.js" defer></script>
+</body>
+</html>
